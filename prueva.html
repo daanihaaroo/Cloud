@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AWS Amplify — Desarrollo Full-Stack en la Nube</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      color: #e2e8f0;
+      background-color: #0b1120;
+    }
+
+    .hero {
+      background: radial-gradient(circle at top right, #1e293b, #0b1120 70%);
+      border-bottom: 1px solid #1e293b;
+      padding: 1.5rem 2rem 4.5rem;
+    }
+
+    .nav {
+      max-width: 1000px;
+      margin: 0 auto 3.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo span {
+      color: #ff9900;
+    }
+
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      margin-left: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      color: #ff9900;
+    }
+
+    .hero-content {
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: rgba(255, 153, 0, 0.14);
+      color: #ff9900;
+      border: 1px solid rgba(255, 153, 0, 0.35);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      line-height: 1.15;
+      color: #ffffff;
+      margin-bottom: 1rem;
+    }
+
+    .subtitle {
+      color: #94a3b8;
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background-color: #ff9900;
+      color: #0b1120;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 0.8rem 1.6rem;
+      border-radius: 8px;
+    }
+
+    .btn-secondary {
+      background-color: #1e293b;
+      color: #f8fafc;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 0.8rem 1.6rem;
+      border-radius: 8px;
+      border: 1px solid #334155;
+    }
+
+    .section {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      color: #ffffff;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-desc {
+      color: #94a3b8;
+      margin-bottom: 2rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background-color: #111827;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .card-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #38bdf8;
+      letter-spacing: 0.05em;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      color: #f8fafc;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: #94a3b8;
+    }
+
+    .workflow {
+      background-color: #111827;
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      padding: 2.5rem 2rem;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .step-num {
+      display: inline-block;
+      background-color: #ff9900;
+      color: #0b1120;
+      font-weight: 700;
+      width: 28px;
+      height: 28px;
+      line-height: 28px;
+      text-align: center;
+      border-radius: 6px;
+      margin-bottom: 0.6rem;
+      font-size: 0.9rem;
+    }
+
+    .code-box {
+      background-color: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin-top: 2rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9rem;
+      color: #38bdf8;
+      overflow-x: auto;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid #1e293b;
+      font-size: 0.9rem;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav">
+      <div class="logo"><span>AWS</span> Amplify Cloud</div>
+      <div class="nav-links">
+        <a href="#servicios">Servicios</a>
+        <a href="#flujo">Despliegue CI/CD</a>
+      </div>
+    </nav>
+    <div class="hero-content">
+      <span class="badge">Cloud Native · Full-Stack</span>
+      <h1>Despliega aplicaciones web y móviles en AWS sin fricción</h1>
+      <p class="subtitle">
+        Conecta tu repositorio Git, configura autenticación, bases de datos y almacenamiento en la nube desde un solo flujo de trabajo.
+      </p>
+      <div class="actions">
+        <a href="#servicios" class="btn-primary">Explorar arquitectura</a>
+        <a href="#flujo" class="btn-secondary">Ver flujo Git</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="servicios" class="section">
+      <h2>Capacidades principales</h2>
+      <p class="section-desc">Bloques gestionados sobre la infraestructura global de Amazon Web Services.</p>
+      <div class="grid">
+        <article class="card">
+          <span class="card-tag">Hosting & CDN</span>
+          <h3>Amplify Hosting</h3>
+          <p>Despliegue continuo desde GitHub, GitLab o Bitbucket con distribución global mediante Amazon CloudFront.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">Identidad</span>
+          <h3>Autenticación</h3>
+          <p>Registro, inicio de sesión y control de acceso respaldados por Amazon Cognito y proveedores sociales.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">Backend & API</span>
+          <h3>Datos en tiempo real</h3>
+          <p>Modelado de datos con TypeScript y APIs GraphQL escalables impulsadas por AWS AppSync y DynamoDB.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">Archivos</span>
+          <h3>Almacenamiento Cloud</h3>
+          <p>Subida y gestión segura de imágenes, vídeos y documentos directamente sobre Amazon S3.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="flujo" class="section">
+      <div class="workflow">
+        <h2>De código local a producción en 3 pasos</h2>
+        <p class="section-desc">Automatiza compilaciones, entornos de prueba y certificados SSL.</p>
+        <div class="steps">
+          <div>
+            <span class="step-num">1</span>
+            <h3>Define tu backend</h3>
+            <p>Declara esquemas de datos, reglas de autorización y funciones serverless usando código.</p>
+          </div>
+          <div>
+            <span class="step-num">2</span>
+            <h3>Haz git push</h3>
+            <p>Cada commit dispara una compilación aislada con vistas previas por cada Pull Request.</p>
+          </div>
+          <div>
+            <span class="step-num">3</span>
+            <h3>Escala en la nube</h3>
+            <p>Tu frontend y backend se publican automáticamente en la red perimetral de AWS.</p>
+          </div>
+        </div>
+        <div class="code-box">$ npm create amplify@latest</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Demo educativa · Arquitectura Cloud con AWS Amplify</p>
+  </footer>
+</body>
+</html>
